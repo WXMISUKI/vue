@@ -1,28 +1,27 @@
 <template>
     <!-- html结构 -->
-     <div class="app">
-
-        <h1>hello Vue</h1>
-        <Person />
-     </div>
+     <h1 class="person" ref="title2">你好vue</h1>
+     <button @click="showLog">点击打印title2</button>
+    <Person />
 </template>
 
-<script lang="ts">
-    // JS或TS 交互逻辑
-    import Person from './components/Person.vue';
-    export default{
-        name:'App',//组件名
-        components:{Person} ,//注册组件
-    }
+<script lang="ts" setup name= 'App'>
+// JS或TS 交互逻辑
+import { ref } from 'vue';
+import Person from './components/Person.vue';// 引入组件会自动return，因为有setup语法糖了
+let title2=ref();
+ function showLog(){
+    console.log(title2.value)
+ }
 </script>
+
 
 <style>
 /* css样式 */
-.app{
+.app {
     background-color: #6cf;
-    box-shadow:0 0 10px;
+    box-shadow: 0 0 10px;
     border-radius: 10px;
     padding: 20px;
 }
 </style>
-
