@@ -1,0 +1,6 @@
+// 定义一个接口用于限制person对象具体属性
+export interface iPerson{
+    id:string,
+    name:string,
+    age:number,
+}
