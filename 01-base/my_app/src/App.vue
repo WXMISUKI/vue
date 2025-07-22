@@ -5,11 +5,15 @@
 <script lang="ts" setup name= 'App'>
 
 import Person from './components/Person.vue';// 引入组件会自动return，因为有setup语法糖了
+// setup语法糖不允许data语法，data是函数必须return一个新对象
+// 防止非独立数据相互污染，和style加scoped原来一样
+    // data(){
 
+    // }
 </script>
 
 
-<style>
+<style scoped>
 /* css样式 */
 .app {
     background-color: #6cf;

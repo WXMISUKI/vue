@@ -4,3 +4,5 @@ export interface iPerson{
     name:string,
     age:number,
 }
+// 一个自定义类型
+export type PersonsType=Array<iPerson>
