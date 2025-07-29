@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Document</title>
+    <script src='../vue.js'></script>
+</head>
+
+<body>
+    <div id='app'></div>
+</body>
+<script>
+    const app = {
+        data() {
+            return {}
+        },
+        methods: {},
+    }
+    const vm = Vue.createApp(app).mount('#app')
+</script>
+<!-- 
+    一个应用程序有多个页面组成，页面是一个大的组件，页面有多个小组件组成，小组件是有
+    更小的组件组成，更小的组件有 html 标签组件
+-->
+</html>
