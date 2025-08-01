@@ -75,6 +75,8 @@
             <todo-header></todo-header>
             <!-- 中间内容显示 -->
             <!-- 2. 添加自定义事件 -->
+             <!-- 父传子 -->
+              <!-- 子传父 @del="delTodo" 添加自定义事件从而修改父组件-->
             <todo-item @del="delTodo" v-for="item in todoList" :key="item.id" :todo="item"></todo-item>
 
             <!-- 页脚记录数量 -->
@@ -94,6 +96,8 @@
 </template>
 
 <template id="todoitem">
+    <!-- 鼠标移入显示删除按钮 -->
+     <!-- 计算属性控制 -->
     <div :style="{backgroundColor: bgColor}" class="todo-item" @mouseenter="changeShowDel(true)"
         @mouseleave="changeShowDel(false)">
         <input type="checkbox" v-model="todo.isFlag">
@@ -141,12 +145,13 @@
             delClick(id) {
                 // 删除的方法
                 // this.$parent.todoList = this.$parent.todoList.filter(todo => todo.id != id)
-                // 3. 触发父组件监听的事件，传递参数 id
+                // 3. 触发父组件监听的事件，传递参数 id（子传父）
                 // $emit 触发自定义事件的方法
                 this.$emit('del', id)
             }
         },
         computed: {
+        //控制样式变化
             bgColor() {
                 return this.showDel ? '#ccc' : '#fff'
             }
@@ -165,7 +170,9 @@
         },
         computed: {
             selectCount() {
-                // reduce() 用来计算数量用的
+                // reduce() 用来计算数量用的，也可以用filter().length
+                // 回调，默认值为0
+                // count为上一次加起来的总值，todo为遍历出的单项
                 return this.todoList.reduce((count, todo) => {
 
                     return count + (todo.isFlag ? 1 : 0)
@@ -187,6 +194,7 @@
             delTodo(id) {
                 this.todoList = this.todoList.filter(todo => todo.id != id)
             },
+            // 清除已完成的项目
             clearClick() {
                 this.todoList = this.todoList.filter(todo => todo.isFlag != true)
             }

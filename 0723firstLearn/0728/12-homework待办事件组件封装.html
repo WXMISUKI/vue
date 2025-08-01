@@ -55,12 +55,12 @@
         </div>
     </div>
 </body>
-<script id="myinput">
+<template id="myinput">
    <div style="display: flex;width: 100%;">
-    <input style="flex:1" type="text" placeholder="请输入待办事项" v-model="thing" />
+    <input @keyup.enter="add" style="flex:1" type="text" placeholder="请输入待办事项" v-model="thing" @keyup.enter="add"/>
     <button v-on:click="add">添加</button>
    </div>
-</script>
+</template>
 <script>
     const myinput = {
         template: '#myinput',
