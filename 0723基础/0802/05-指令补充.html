@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Document</title>
+    <script src='../vue.js'></script>
+    <style>
+        /* 属性选择器 */
+        [v-cloak] {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <div id='app'>
+        <!-- pre 标签是用来保留原有格式用的 -->
+         <!-- code 标签用来显示代码，如果里面有标签的时候，标签会被解析成字符串 -->
+        <code>
+            &lt;span&gt; 1234567</span>
+         </code>
+        <pre>
+            你
+            好
+            世
+            界
+        </pre>
+        <hr>
+        <!-- <h1>{{message}}</h1> -->
+        <!-- v-pre 跳过元素及其子元素的所有编译，直接显示(不进行js解析和逻辑运算) -->
+        <h1 v-pre>{{1+2}}{{message}}</h1>
+        <hr>
+        <!-- v-once 只会被渲染一次，后期的更新直接跳过 -->
+        <h1 v-once>{{count}}</h1>
+        <h1>{{count}}</h1>
+        <button @click="count++">点击加 1</button>
+        <hr>
+        <!-- 
+            v-memo 可以缓存指令后面的值，当元素内部数据发生变化的时候不会立即更新，
+            只有当配置的依赖发生变化的时候才会更新
+            message 遍历不会更新，message 变了且 count 也变了才会更新
+         -->
+        <h1 v-memo="[count]">{{message}}</h1>
+        <button @click="message = '开心的像个孩子一样'">修改 message</button>
+        <hr>
+        <!-- v-cloak 当组件没有准备好的时候，先将页面模板隐藏掉 -->
+        <h1 v-cloak>{{message}}</h1>
+        <h1 v-cloak>{{message}}</h1>
+        <h1 v-cloak>{{message}}</h1>
+        <h1 v-cloak>{{message}}</h1>
+        <h1 v-cloak>{{message}}</h1>
+        <h1 v-cloak>{{message}}</h1>
+    </div>
+</body>
+<script>
+    const app = Vue.createApp({
+        data() {
+            return {
+                message: '今天很开心',
+                count: 100
+
+            }
+        },
+        methods: {},
+    })
+
+
+    setTimeout(() => {
+        const vm = app.mount('#app')
+    }, 5000);
+
+</script>
+
+</html>
