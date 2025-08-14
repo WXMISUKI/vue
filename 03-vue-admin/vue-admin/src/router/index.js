@@ -1,7 +1,9 @@
 // createRouter 创建路由实例用的
 // createWebHistory 创建路由模式用的 History(h5) 模式 路径好看美观，容易 404（有服务器配合就好）
 // createWebHashHistory 创建路由模式用的  Hash 模式  带有 # 号，不需要服务器配合，SEO搜索引擎优化（让目标用户更容易找到网站内容） 不太友好
-// createMemoryHistory 创建路由模式用的 Memory 模式  ssr服务器端渲染，前后端没有分离（php前后端可写）
+// createMemoryHistory 创建路由模式用的 Memory 模式 路由状态保存在内存中，不反映在 URL 上，用户刷新页面时路由状态会丢失 ssr服务器端渲染，前后端没有分离（php前后端可写）
+// 这三个路由模式主要区别是：
+
 import {
   createRouter,
   createWebHistory,
